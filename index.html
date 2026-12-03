@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexport · Sourcing in Mexico, made simple</title>
+<meta name="description" content="Mexport connects US buyers with Mexican manufacturers. A person at Mexport reviews each request, finds plants that fit, and checks every quote. Operated by Southern Ventures, LLC.">
+<meta property="og:title" content="Mexport · Sourcing in Mexico, made simple">
+<meta property="og:description" content="A managed B2B marketplace connecting US buyers with Mexican manufacturers.">
+<meta property="og:image" content="https://mexport.com/img/hero.webp">
+<meta property="og:url" content="https://mexport.com/">
+<meta name="theme-color" content="#0E3757">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E3757; --navy-2:#0A2A43; --agave:#25763C; --agave-deep:#1C5C2E; --brand:#3FB55D;
+  --ink:#16222B; --muted:#56616A; --ground:#FBFAF7; --white:#FFFFFF; --line:#E4DFD5;
+  --tint:#EAF0F5; --leaf:#EEF5EF;
+  --r:16px; --r-lg:24px; --max:1200px;
+  --shadow:0 1px 2px rgba(14,55,87,.06),0 12px 32px -12px rgba(14,55,87,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html[data-lang="es"] body [lang="en"]{display:none!important}
+html:not([data-lang="es"]) body [lang="es"]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--navy)}
+h1,h2,h3{margin:0;color:var(--navy);letter-spacing:-.02em;line-height:1.12}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+@media (max-width:700px){.wrap{padding:0 20px}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--agave)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--white)}
+.lang button{font:600 13px Archivo,sans-serif;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px Archivo,sans-serif;text-decoration:none;border-radius:999px;padding:14px 24px;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-primary{background:var(--agave);color:var(--white);box-shadow:0 8px 20px -8px rgba(37,118,60,.6)}
+.btn-primary:hover{background:var(--agave-deep);transform:translateY(-1px)}
+.btn-ghost{color:var(--navy);padding-left:4px;padding-right:4px}
+.btn-ghost:hover{color:var(--agave)}
+.btn-sm{padding:10px 18px;font-size:15px}
+.arrow{transition:transform .15s}.btn:hover .arrow{transform:translateX(3px)}
+@media (max-width:900px){.nav{display:none}.top .wrap{gap:12px}.lang{margin-left:auto}}
+@media (max-width:480px){.top .btn-sm{display:none}}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(63,181,93,.18)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--agave)}
+.lead{font-size:20px;line-height:1.55;color:var(--muted);margin:24px 0 36px;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.hero-media{position:relative}
+.hero-media img{border-radius:var(--r-lg);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-card{position:absolute;left:-28px;bottom:-28px;background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:center;max-width:300px}
+.hero-card .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--leaf);display:grid;place-items:center;color:var(--agave)}
+.hero-card b{display:block;color:var(--navy);font-size:15px}
+.hero-card span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
+@media (max-width:900px){.hero{padding:40px 0 64px}.hero .wrap{grid-template-columns:1fr;gap:48px}.hero-card{left:16px;bottom:-24px}}
+
+/* sections */
+section{padding:96px 0}
+@media (max-width:700px){section{padding:64px 0}}
+.eyebrow{font-size:14px;font-weight:600;color:var(--agave);margin-bottom:12px;letter-spacing:.01em}
+.h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+.sub{font-size:19px;color:var(--muted);margin-top:16px;max-width:640px}
+.head{margin-bottom:48px}
+
+.benefits{padding:0 0 96px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h3{font-size:19px;font-weight:600;margin:18px 0 8px}
+.card p{color:var(--muted);font-size:16px}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--navy);display:grid;place-items:center}
+@media (max-width:1000px){.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}}
+
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;list-style:none;margin:0;padding:0}
+.cats li{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cats li:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cats img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.cats div{padding:18px 20px 22px}
+.cats h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.cats p{font-size:15px;color:var(--muted);line-height:1.5}
+.else{margin-top:28px;color:var(--muted)}
+@media (max-width:1100px){.cats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.cats{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.cats{grid-template-columns:1fr}}
+
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding-top:28px;border-top:3px solid var(--line)}
+.steps li:first-child{border-top-color:var(--agave)}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--white);font-weight:700;font-size:15px;margin-bottom:16px}
+.steps h3{font-size:21px;font-weight:600;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split img{border-radius:var(--r-lg);aspect-ratio:4/3;object-fit:cover;width:100%}
+.rows{margin:32px 0 0;padding:0}
+.rows div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:16px}
+.rows dt{font-weight:600;color:var(--navy);font-size:18px;grid-column:2}
+.rows dd{margin:4px 0 0;color:var(--muted);grid-column:2}
+.rows .icon{grid-row:1/3;grid-column:1;background:var(--leaf);color:var(--agave)}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:40px}}
+
+.band{background:var(--navy);color:#DCE6EE;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr}
+.band-text{padding:64px}
+.band h2{color:var(--white)}
+.band p{font-size:18px;margin-top:18px;max-width:560px}
+.band ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.band li{display:flex;gap:10px;align-items:flex-start}
+.band li svg{flex:none;margin-top:5px;color:var(--brand)}
+.band img{height:100%;width:100%;object-fit:cover}
+@media (max-width:900px){.band{grid-template-columns:1fr}.band-text{padding:40px 28px}.band img{aspect-ratio:16/10}}
+
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:19px;font-weight:600;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--agave);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--muted);max-width:720px}
+
+.company{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.facts{margin:0;display:grid;gap:18px}
+.facts div{display:grid;gap:2px}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:0;font-weight:600;color:var(--ink)}
+.facts a{color:var(--navy)}
+@media (max-width:900px){.company{grid-template-columns:1fr;padding:36px 24px}}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:32px}
+footer img{height:22px;width:auto}
+footer .left{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Mexport home"><img src="img/mexport-logo.png" width="400" height="97" alt="Mexport"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sourcing"><span lang="en">What we source</span><span lang="es">Qué conseguimos</span></a>
+      <a href="#how"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
+      <a href="#manufacturers"><span lang="en">Manufacturers</span><span lang="es">Fabricantes</span></a>
+      <a href="#company"><span lang="en">Company</span><span lang="es">Empresa</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false" lang="es-MX">ES</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="mailto:support@mexport.com"><span lang="en">Contact us</span><span lang="es">Escríbenos</span></a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="dot" aria-hidden="true"></span><span lang="en">In testing now · Opening to US buyers in 2027</span><span lang="es">En pruebas · Abre a compradores de EE. UU. en 2027</span></div>
+      <h1><span lang="en">Sourcing in Mexico, <em>made simple.</em></span><span lang="es">Abastecimiento en México, <em>sin complicaciones.</em></span></h1>
+      <p class="lead"><span lang="en">Mexport is a B2B marketplace for made-to-order manufacturing. US buyers describe what they need made; a person at Mexport reviews each request, finds Mexican manufacturers whose plants fit, and checks every quote before the buyer sees it.</span><span lang="es">Mexport es un mercado B2B de fabricación a la medida. Los compradores de EE. UU. describen lo que necesitan fabricar; una persona de Mexport revisa cada solicitud, encuentra fabricantes mexicanos con la planta adecuada y revisa cada cotización antes de que el comprador la vea.</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:support@mexport.com"><span lang="en">Get in touch</span><span lang="es">Contáctanos</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#how"><span lang="en">See how it works</span><span lang="es">Ver cómo funciona</span></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="img/hero.webp" width="1120" height="840" fetchpriority="high" alt="A glassblower shapes a glowing ribbed vessel with jacks on a blowpipe, the furnace mouth glowing behind" data-alt-es="Un vidriero da forma con las tijeras a una pieza estriada incandescente sobre la caña, con la boca del horno encendida al fondo">
+      <div class="hero-card" aria-hidden="true">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div><b><span lang="en">Every quote checked</span><span lang="es">Cada cotización revisada</span></b><span><span lang="en">by a person before the buyer sees it</span><span lang="es">por una persona antes de que el comprador la vea</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="benefits">
+  <div class="wrap grid4">
+    <div class="card reveal">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+      <h3><span lang="en">Free to request quotes</span><span lang="es">Pedir cotizaciones es gratis</span></h3>
+      <p><span lang="en">Describing what you need and receiving quotes costs nothing and commits you to nothing.</span><span lang="es">Describir lo que necesitas y recibir cotizaciones no cuesta nada y no te compromete a nada.</span></p>
+    </div>
+    <div class="card reveal">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></div>
+      <h3><span lang="en">One request, in your language</span><span lang="es">Una solicitud, en tu idioma</span></h3>
+      <p><span lang="en">Write in English or Spanish and attach drawings and files. The original text is always kept alongside any translation.</span><span lang="es">Escribe en inglés o en español y adjunta planos y archivos. El texto original siempre se conserva junto a cualquier traducción.</span></p>
+    </div>
+    <div class="card reveal">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11l2 2 4-4"/></svg></div>
+      <h3><span lang="en">Suppliers matched by a person</span><span lang="es">Proveedores elegidos por una persona</span></h3>
+      <p><span lang="en">Someone at Mexport reads every request and invites only Mexican plants whose equipment and products fit.</span><span lang="es">Alguien de Mexport lee cada solicitud e invita solo a plantas mexicanas cuyo equipo y productos encajan.</span></p>
+    </div>
+    <div class="card reveal">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></div>
+      <h3><span lang="en">Complete quotes, side by side</span><span lang="es">Cotizaciones completas, lado a lado</span></h3>
+      <p><span lang="en">Mexport checks each quote is complete before the buyer sees it, so buyers compare like with like.</span><span lang="es">Mexport revisa que cada cotización esté completa antes de que el comprador la vea, para comparar igual con igual.</span></p>
+    </div>
+  </div>
+</div>
+
+<section id="sourcing">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow"><span lang="en">Launch categories</span><span lang="es">Categorías de lanzamiento</span></p>
+      <h2 class="h2"><span lang="en">What Mexport sources</span><span lang="es">Lo que Mexport consigue</span></h2>
+      <p class="sub"><span lang="en">Five kinds of made-to-order work, made by manufacturers in Mexico and delivered to buyers in the United States.</span><span lang="es">Cinco tipos de trabajo a la medida, hechos por fabricantes en México y entregados a compradores en Estados Unidos.</span></p>
+    </div>
+    <ul class="cats">
+      <li class="reveal"><img src="img/cnc.webp" width="400" height="300" loading="lazy" alt="A machinist at an open machining centre measures a milled aluminium block with calipers" data-alt-es="Un maquinista mide con calibrador un bloque de aluminio fresado en un centro de maquinado"><div><h3><span lang="en">CNC machining</span><span lang="es">Maquinado CNC</span></h3><p><span lang="en">Turned and milled parts in aluminium, steel and plastics.</span><span lang="es">Piezas torneadas y fresadas en aluminio, acero y plásticos.</span></p></div></li>
+      <li class="reveal"><img src="img/sheet-metal.webp" width="400" height="300" loading="lazy" alt="A laser cutting head slicing through sheet steel, sparks flying" data-alt-es="Un cabezal láser corta una lámina de acero y lanza chispas"><div><h3><span lang="en">Sheet-metal fabrication</span><span lang="es">Fabricación en lámina</span></h3><p><span lang="en">Laser cut, punched, bent and welded parts.</span><span lang="es">Piezas cortadas con láser, punzonadas, dobladas y soldadas.</span></p></div></li>
+      <li class="reveal"><img src="img/furniture.webp" width="400" height="300" loading="lazy" alt="Finished walnut dining tables, chairs and sideboards in a furniture factory" data-alt-es="Mesas, sillas y aparadores de nogal terminados en una fábrica de muebles"><div><h3><span lang="en">Furniture</span><span lang="es">Muebles</span></h3><p><span lang="en">Wood, metal and upholstered pieces, built to your design.</span><span lang="es">Piezas de madera, metal y tapizadas, según tu diseño.</span></p></div></li>
+      <li class="reveal"><img src="img/corrugated.webp" width="400" height="300" loading="lazy" alt="Strapped pallets of flat corrugated boxes line a factory aisle" data-alt-es="Tarimas flejadas de cajas de cartón corrugado a lo largo de un pasillo de fábrica"><div><h3><span lang="en">Corrugated boxes</span><span lang="es">Cajas de cartón corrugado</span></h3><p><span lang="en">Shipping and retail boxes, printed or plain.</span><span lang="es">Cajas de embarque y exhibición, impresas o lisas.</span></p></div></li>
+      <li class="reveal"><img src="img/flexible.webp" width="400" height="300" loading="lazy" alt="An operator inspects a printed pouch beside a flexographic press" data-alt-es="Una operadora revisa una bolsa impresa junto a una impresora flexográfica"><div><h3><span lang="en">Flexible packaging</span><span lang="es">Empaque flexible</span></h3><p><span lang="en">Printed films, pouches and bags.</span><span lang="es">Películas impresas, bolsas y sobres.</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow"><span lang="en">The process</span><span lang="es">El proceso</span></p>
+      <h2 class="h2"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="num">1</span><h3><span lang="en">Request</span><span lang="es">Solicitud</span></h3><p><span lang="en">The buyer describes what they need, in English or Spanish, with drawings and files. It stays private to their company.</span><span lang="es">El comprador describe lo que necesita, en inglés o en español, con planos y archivos. Queda privado para su empresa.</span></p></li>
+      <li class="reveal"><span class="num">2</span><h3><span lang="en">Review</span><span lang="es">Revisión</span></h3><p><span lang="en">A person at Mexport reads it, may ask a question, and invites manufacturers whose plants fit. Files are security-checked first.</span><span lang="es">Una persona de Mexport la lee, puede hacer una pregunta e invita a fabricantes cuya planta encaja. Los archivos pasan primero una revisión de seguridad.</span></p></li>
+      <li class="reveal"><span class="num">3</span><h3><span lang="en">Quotes</span><span lang="es">Cotizaciones</span></h3><p><span lang="en">Invited manufacturers quote privately. Mexport checks each quote is complete before the buyer sees it.</span><span lang="es">Los fabricantes invitados cotizan en privado. Mexport revisa que cada cotización esté completa antes de que el comprador la vea.</span></p></li>
+      <li class="reveal"><span class="num">4</span><h3><span lang="en">Order</span><span lang="es">Pedido</span></h3><p><span lang="en">The buyer chooses a quote, and both companies agree the order terms in writing.</span><span lang="es">El comprador elige una cotización y ambas empresas acuerdan por escrito los términos del pedido.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <img class="reveal" src="img/vase.webp" width="640" height="480" loading="lazy" alt="Hands carving a fine pattern into an unfired ceramic vase with a thin tool" data-alt-es="Manos tallan un patrón fino en un jarrón de cerámica sin cocer con una herramienta delgada">
+    <div class="reveal">
+      <p class="eyebrow"><span lang="en">Trust</span><span lang="es">Confianza</span></p>
+      <h2 class="h2"><span lang="en">How information is handled</span><span lang="es">Cómo cuidamos la información</span></h2>
+      <dl class="rows">
+        <div><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><dt><span lang="en">Private by default</span><span lang="es">Privado por defecto</span></dt><dd><span lang="en">Drafts are private to the buyer's company. Manufacturers see protected files only after accepting confidentiality for that request.</span><span lang="es">Los borradores son privados de la empresa compradora. Los fabricantes ven los archivos protegidos solo después de aceptar la confidencialidad de esa solicitud.</span></dd></div>
+        <div><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><dt><span lang="en">Verified companies</span><span lang="es">Empresas verificadas</span></dt><dd><span lang="en">Buyers and manufacturers are verified before they trade: EIN for US companies, RFC and Constancia de Situación Fiscal for Mexican ones.</span><span lang="es">Compradores y fabricantes se verifican antes de operar: EIN para empresas de EE. UU., RFC y Constancia de Situación Fiscal para las mexicanas.</span></dd></div>
+        <div><span class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><dt><span lang="en">Checked before use</span><span lang="es">Revisado antes de usarse</span></dt><dd><span lang="en">Every file is security-checked before anyone opens it.</span><span lang="es">Cada archivo pasa una revisión de seguridad antes de que alguien lo abra.</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="manufacturers" style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <div class="band-text">
+        <h2 class="h2"><span lang="en">Are you a manufacturer in Mexico?</span><span lang="es">¿Eres fabricante en México?</span></h2>
+        <p><span lang="en">Mexport invites manufacturers privately to requests that fit their plants and products. No bidding wars on a public board.</span><span lang="es">Mexport invita a los fabricantes en privado a las solicitudes que encajan con su planta y sus productos. Sin subastas en un tablero público.</span></p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span lang="en">Quote in Spanish or English</span><span lang="es">Cotiza en español o en inglés</span></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span lang="en">Only requests that fit your plant</span><span lang="es">Solo solicitudes que encajan con tu planta</span></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span lang="en">Verified US buyers</span><span lang="es">Compradores de EE. UU. verificados</span></span></li>
+        </ul>
+        <p><a class="btn btn-primary" href="mailto:support@mexport.com"><span lang="en">Talk to us</span><span lang="es">Habla con nosotros</span> <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <img src="img/plaque.webp" width="640" height="480" loading="lazy" alt="Two hands holding an unglazed ceramic plaque of the Aztec sun stone in a workshop" data-alt-es="Dos manos sostienen una placa de cerámica sin esmaltar de la Piedra del Sol en un taller">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="h2"><span lang="en">Questions</span><span lang="es">Preguntas</span></h2></div>
+    <div class="faq reveal">
+      <details><summary><span lang="en">When can my company use Mexport?</span><span lang="es">¿Cuándo puede usar Mexport mi empresa?</span></summary><p><span lang="en">Mexport is in testing now and will open to US buyers and Mexican manufacturers in 2027. Write to support@mexport.com and we will tell you when we open.</span><span lang="es">Mexport está en pruebas y abrirá a compradores de EE. UU. y fabricantes mexicanos en 2027. Escribe a support@mexport.com y te avisaremos cuando abramos.</span></p></details>
+      <details><summary><span lang="en">What does it cost?</span><span lang="es">¿Cuánto cuesta?</span></summary><p><span lang="en">Creating an account, describing what you need and receiving quotes are free and commit you to nothing. Mexport will charge a fee on orders; it will be published before we open.</span><span lang="es">Crear una cuenta, describir lo que necesitas y recibir cotizaciones es gratis y no te compromete a nada. Mexport cobrará una comisión sobre los pedidos, que publicaremos antes de abrir.</span></p></details>
+      <details><summary><span lang="en">How are manufacturers chosen?</span><span lang="es">¿Cómo se eligen los fabricantes?</span></summary><p><span lang="en">A person at Mexport reads each request and invites Mexican plants whose equipment and products fit it. Manufacturers are not listed publicly.</span><span lang="es">Una persona de Mexport lee cada solicitud e invita a plantas mexicanas cuyo equipo y productos encajan. Los fabricantes no aparecen en una lista pública.</span></p></details>
+      <details><summary><span lang="en">Which languages?</span><span lang="es">¿En qué idiomas?</span></summary><p><span lang="en">English and Spanish. Buyers and manufacturers each work in their own language on the same request.</span><span lang="es">Inglés y español. Compradores y fabricantes trabajan cada uno en su idioma sobre la misma solicitud.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section id="company" style="padding-top:0">
+  <div class="wrap">
+    <div class="company reveal">
+      <div>
+        <p class="eyebrow"><span lang="en">Company</span><span lang="es">Empresa</span></p>
+        <h2 class="h2"><span lang="en">About Mexport</span><span lang="es">Acerca de Mexport</span></h2>
+        <p class="sub"><span lang="en">Mexport is a managed B2B marketplace that connects US companies with manufacturers in Mexico. It is built and operated by Southern Ventures, LLC.</span><span lang="es">Mexport es un mercado B2B administrado que conecta a empresas de EE. UU. con fabricantes en México. Lo desarrolla y opera Southern Ventures, LLC.</span></p>
+      </div>
+      <dl class="facts">
+        <div><dt><span lang="en">Legal entity</span><span lang="es">Razón social</span></dt><dd>Southern Ventures, LLC</dd></div>
+        <div><dt><span lang="en">Registered in</span><span lang="es">Registrada en</span></dt><dd><span lang="en">Wyoming, United States</span><span lang="es">Wyoming, Estados Unidos</span></dd></div>
+        <div><dt><span lang="en">Business</span><span lang="es">Actividad</span></dt><dd><span lang="en">Online B2B marketplace for made-to-order manufacturing</span><span lang="es">Mercado B2B en línea de fabricación a la medida</span></dd></div>
+        <div><dt><span lang="en">Status</span><span lang="es">Estado</span></dt><dd><span lang="en">In testing; opening in 2027</span><span lang="es">En pruebas; abre en 2027</span></dd></div>
+        <div><dt><span lang="en">Contact</span><span lang="es">Contacto</span></dt><dd><a href="mailto:support@mexport.com">support@mexport.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="left"><img src="favicon.svg" width="22" height="22" alt=""><span>© 2026 Southern Ventures, LLC. Mexport is a service of Southern Ventures, LLC.</span></div>
+    <a href="mailto:support@mexport.com">support@mexport.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var html=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function setLang(l){
+    html.setAttribute('data-lang',l); html.lang = l==='es' ? 'es-MX' : 'en';
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
+    document.querySelectorAll('img[data-alt-es]').forEach(function(i){
+      if(!i.dataset.altEn) i.dataset.altEn=i.alt; i.alt = l==='es' ? i.dataset.altEs : i.dataset.altEn;
+    });
+    try{localStorage.setItem('mx-lang',l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('mx-lang');}catch(e){}
+  if(!saved && /^es\b/i.test(navigator.language||'')) saved='es';
+  if(saved==='es') setLang('es');
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>8);},{passive:true});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
